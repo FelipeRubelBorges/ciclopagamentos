@@ -98,7 +98,7 @@ router.put('/:id', handle(async (req, res) => {
     const data = cycleData(req.body || {})
     if (!Object.keys(data).length) return res.status(400).json({ errors: ['Informe os campos para atualizar.'] })
     const cycle = await BillingCycle.findByIdAndUpdate(req.params.id, { $set: data }, {
-        new: true,
+        returnDocument: 'after',
         runValidators: true
     })
     if (!cycle) return res.status(404).json(notFound)
